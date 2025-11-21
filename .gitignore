@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+docs/
+data/
+.db
+.env
+.zip
+.gemini/
+debug/

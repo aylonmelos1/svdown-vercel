@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SVDown v2 Preview · Download social videos com IA</title>
+    <meta name="description"
+        content="Prévia do novo SVDown com foco em downloads instantâneos e recursos de IA para gerar legendas e hashtags." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #e2e8f0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-slate-200 selection:bg-brand-500/30 selection:text-brand-200">
+    <div class="min-h-screen flex flex-col">
+        <header class="sticky top-0 z-50 backdrop-blur-lg bg-slate-950/80 border-b border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-2 font-bold text-xl text-white">
+                        <div class="bg-gradient-to-br from-brand-400 to-brand-600 p-2 rounded-lg">
+                            <i data-lucide="download" class="w-6 h-6 text-white"></i>
+                        </div>
+                        SV<span class="text-brand-400">Down</span> <span
+                            class="text-xs text-slate-400 tracking-wide uppercase ml-1">v2 Preview</span>
+                    </div>
+                    <nav class="hidden md:flex space-x-8 text-sm">
+                        <a href="#hero" class="text-slate-300 hover:text-white transition-colors">Home</a>
+                        <a href="#features" class="text-slate-300 hover:text-white transition-colors">Plataformas</a>
+                        <a href="#ai-tools" class="flex items-center gap-1 text-slate-300 hover:text-brand-300 transition">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                            IA
+                        </a>
+                    </nav>
+                    <a href="/" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors">Voltar
+                        ao site atual</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1">
+            <section id="hero" class="relative pt-20 pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+                <div
+                    class="absolute top-12 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-600/20 rounded-full blur-[140px] -z-10 animate-pulse-slow">
+                </div>
+                <div class="max-w-4xl mx-auto text-center relative z-10">
+                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 drop-shadow-lg">
+                        Download Social <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-500">
+                            Videos Instantly
+                        </span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
+                        Social Video Downloader &amp; AI Assistant. Sem marca d'água, alta qualidade e pronto para
+                        repostar.
+                    </p>
+                    <div class="max-w-2xl mx-auto" data-input-wrapper>
+                        <form class="relative group" data-download-form>
+                            <div
+                                class="absolute -inset-1 bg-gradient-to-r from-brand-600 to-indigo-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200">
+                            </div>
+                            <div
+                                class="relative flex items-center bg-slate-900 rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+                                <div class="pl-6 text-slate-500">
+                                    <i data-lucide="link-2" class="w-6 h-6"></i>
+                                </div>
+                                <input type="url" name="url" required data-url-input
+                                    placeholder="Cole o link do Instagram, TikTok, Facebook..."
+                                    class="w-full bg-transparent border-none py-5 px-4 text-lg text-white placeholder-slate-500 focus:ring-0 focus:outline-none" />
+                                <button type="submit" data-download-btn
+                                    class="mr-2 bg-brand-600 hover:bg-brand-500 disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold py-3 px-6 rounded-xl transition-all flex items-center gap-2">
+                                    <span data-download-text>Download</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    <i data-lucide="loader-2"
+                                        class="w-5 h-5 animate-spin hidden pointer-events-none"></i>
+                                </button>
+                            </div>
+                        </form>
+                        <div data-feedback class="hidden mt-4 p-3 border rounded-lg flex items-center justify-center gap-2 text-sm">
+                            <i data-feedback-icon data-lucide="alert-circle" class="w-5 h-5"></i>
+                            <span data-feedback-text>Não foi possível buscar o vídeo. Verifique o link.</span>
+                        </div>
+                    </div>
+
+                    <div data-video-card class="hidden"></div>
+
+                    <div id="features"
+                        class="mt-16 flex flex-wrap justify-center gap-8 opacity-60 hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex flex-col items-center gap-2 group cursor-default">
+                            <div class="bg-slate-800 p-3 rounded-full border border-slate-700 group-hover:border-slate-500 transition-colors">
+                                <i data-lucide="instagram" class="w-6 h-6 text-pink-500"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 group-hover:text-slate-200">Instagram</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 group cursor-default">
+                            <div class="bg-slate-800 p-3 rounded-full border border-slate-700 group-hover:border-slate-500 transition-colors">
+                                <i data-lucide="play-square" class="w-6 h-6 text-cyan-400"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 group-hover:text-slate-200">TikTok</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 group cursor-default">
+                            <div class="bg-slate-800 p-3 rounded-full border border-slate-700 group-hover:border-slate-500 transition-colors">
+                                <i data-lucide="youtube" class="w-6 h-6 text-red-500"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 group-hover:text-slate-200">YouTube</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 group cursor-default">
+                            <div class="bg-slate-800 p-3 rounded-full border border-slate-700 group-hover:border-slate-500 transition-colors">
+                                <i data-lucide="facebook" class="w-6 h-6 text-blue-500"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 group-hover:text-slate-200">Facebook</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 group cursor-default">
+                            <div class="bg-slate-800 p-3 rounded-full border border-slate-700 group-hover:border-slate-500 transition-colors">
+                                <i data-lucide="twitter" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 group-hover:text-slate-200">X / Twitter</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ai-tools" class="py-20 relative overflow-hidden">
+                <div
+                    class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-900/20 via-slate-900 to-slate-900 -z-10">
+                </div>
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-900/30 border border-brand-500/30 text-brand-300 text-sm font-medium mb-4">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Powered by Gemini</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Repost com IA</h2>
+                        <p class="text-slate-400 max-w-2xl mx-auto">
+                            Baixe o vídeo e deixe a IA sugerir legendas e hashtags prontas para viralizar.
+                        </p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 backdrop-blur-sm">
+                            <label class="block text-sm font-medium text-slate-300 mb-2" for="ai-context">
+                                Sobre o que é o vídeo?
+                            </label>
+                            <textarea id="ai-context" data-ai-textarea
+                                placeholder="Ex.: Um golden retriever engraçado errando o salto na piscina..."
+                                class="w-full h-32 bg-slate-900/50 border border-slate-600 rounded-xl p-4 text-white placeholder-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all resize-none mb-4"></textarea>
+                            <div class="mb-6">
+                                <span class="block text-sm font-medium text-slate-300 mb-2">Plataforma alvo</span>
+                                <div class="flex flex-wrap gap-2" data-ai-platforms>
+                                    <button type="button" data-ai-platform="Instagram"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 text-white">
+                                        Instagram
+                                    </button>
+                                    <button type="button" data-ai-platform="TikTok"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-700 text-slate-400 hover:bg-slate-600 transition-colors">
+                                        TikTok
+                                    </button>
+                                    <button type="button" data-ai-platform="YouTube Shorts"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-700 text-slate-400 hover:bg-slate-600 transition-colors">
+                                        YouTube Shorts
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" data-ai-generate
+                                class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 px-4 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                <span data-ai-generate-text>Gerar legenda mágica</span>
+                                <i data-lucide="refresh-cw"
+                                    class="w-5 h-5 animate-spin hidden pointer-events-none"></i>
+                            </button>
+                            <p data-ai-error class="hidden mt-3 text-red-400 text-sm text-center">
+                                Falha ao gerar legendas. Tente novamente.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 backdrop-blur-sm flex flex-col relative min-h-[300px]">
+                            <div data-ai-placeholder class="flex-1 flex flex-col items-center justify-center text-slate-500">
+                                <i data-lucide="sparkles" class="w-12 h-12 mb-3 opacity-20"></i>
+                                <p>Os resultados de IA aparecerão aqui</p>
+                            </div>
+                            <div data-ai-result class="hidden animate-in fade-in duration-500">
+                                <div class="mb-6">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-slate-300 font-medium text-sm">Legenda</h4>
+                                        <button type="button" data-ai-copy="caption"
+                                            class="text-brand-400 hover:text-brand-300 p-1">
+                                            <i data-lucide="copy" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <div data-ai-caption
+                                        class="bg-slate-900/80 rounded-xl p-4 text-slate-200 text-sm leading-relaxed border border-slate-700/50">
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-slate-300 font-medium text-sm flex items-center gap-1">
+                                            <i data-lucide="hash" class="w-3 h-3"></i> Hashtags
+                                        </h4>
+                                        <button type="button" data-ai-copy="hashtags"
+                                            class="text-brand-400 hover:text-brand-300 p-1">
+                                            <i data-lucide="copy" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <div data-ai-hashtags class="flex flex-wrap gap-2 text-xs"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 bg-slate-900 border-t border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-3 gap-10">
+                        <div
+                            class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-brand-500/30 transition-colors">
+                            <h3 class="text-xl font-bold text-white mb-3">Rápido como um flash</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                Motor de download otimizado para processar dados em milissegundos sem filas.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-brand-500/30 transition-colors">
+                            <h3 class="text-xl font-bold text-white mb-3">Sem marca d'água</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                MP4 limpo e pronto para editar. Ideal para social media e criadores.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-brand-500/30 transition-colors">
+                            <h3 class="text-xl font-bold text-white mb-3">Privado e seguro</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                Não armazenamos histórico nem dados pessoais. Todo processo acontece no seu navegador.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-slate-950 border-t border-slate-900 py-12">
+            <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">
+                © <span data-current-year></span> SVDown. Prévia visual para testes internos. Respeite o copyright dos
+                criadores.
+            </div>
+        </footer>
+    </div>
+
+        <div data-metadata-toast
+            class="hidden fixed bottom-6 right-6 bg-slate-900/90 border border-emerald-500/40 rounded-xl px-5 py-3 flex items-center gap-3 text-sm text-emerald-200 shadow-2xl backdrop-blur">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <span data-metadata-toast-text>Arquivo livre de metadados</span>
+        </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="v2.js" defer></script>
+</body>
+
+</html>

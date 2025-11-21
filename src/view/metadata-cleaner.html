@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remover metadados | SVDown</title>
+    <meta name="description" content="Envie seu arquivo de vídeo e receba uma versão limpa, sem metadados sensíveis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+
+<body data-lang="pt">
+
+
+    <main class="metadata-cleaner">
+        <section class="metadata-card">
+            <header class="hero hero--compact">
+                <div class="hero__content">
+                    <a href="/" class="hero-brand" aria-label="Voltar para a página inicial">
+                        <img src="icon.svg" alt="Marca SVDown" class="hero-logo" width="48" height="48" />
+                        <div class="brand-title"><span class="brand-sv">SV</span><span class="brand-down">Down</span>
+                        </div>
+                    </a>
+                    <h1>Remova metadados em um clique</h1>
+                    <p>
+                        Faça upload do seu vídeo (MP4/MOV) e receba a mesma mídia, totalmente limpa e pronta para
+                        compartilhar
+                        sem rastros.
+                    </p>
+                </div>
+                <a href="/" class="back-home" aria-label="Voltar para a página inicial">
+                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 19.5z" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M9.5 21v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </header>
+            <header>
+                <h2>Envie o arquivo</h2>
+                <p>Suportamos até 200&nbsp;MB por upload.</p>
+            </header>
+            <form id="metadata-form" class="metadata-form" novalidate>
+                <label for="metadata-file" class="sr-only">Arquivo para limpar metadados</label>
+                <div id="upload-zone" class="upload-zone" tabindex="0">
+                    <input type="file" id="metadata-file" name="file" accept=".mp4,.mov,.m4v,video/mp4,video/quicktime"
+                        hidden />
+                    <div class="upload-zone__illustration" aria-hidden="true">📁</div>
+                    <p class="upload-zone__title">Arraste e solte aqui</p>
+                    <p class="upload-zone__subtitle">ou <button type="button" id="select-file">escolha um
+                            arquivo</button>
+                    </p>
+                    <p class="upload-zone__hint" data-upload-hint>Ainda nenhum arquivo selecionado.</p>
+                </div>
+                <p id="metadata-feedback" class="feedback hidden" aria-live="polite"></p>
+                <button id="metadata-submit" type="submit" class="btn primary">Remover metadados</button>
+            </form>
+        </section>
+
+        <section class="metadata-tips">
+            <h2>O que acontece com seu arquivo?</h2>
+            <ul>
+                <li>Processamos tudo em memória temporária e descartamos após a limpeza.</li>
+                <li>Usamos o mesmo pipeline do downloader: ffmpeg + AtomicParsley + ExifTool + verificação.</li>
+                <li>Se algo falhar, avisamos e seu arquivo original não é compartilhado.</li>
+            </ul>
+        </section>
+    </main>
+
+    <div id="metadata-toast" class="metadata-toast hidden" role="status" aria-live="polite">
+        <span class="metadata-toast__text">Arquivo livre de metadados</span>
+    </div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./metadata-cleaner.js" defer></script>
+</body>
+
+</html>
